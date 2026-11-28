@@ -8,12 +8,12 @@ import java.time.LocalDate
 data class Move(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0 ,
-
     val name: String,
-    val category: String,
+    val category: Category,
     val startingPosition: String? = null,
     val attempted: Boolean = false,
     val lastAttempt: LocalDate? = null,
     val timesPracticed: Int = 0,
-    val proficiency: Int? = null
+    val proficiency: Int? = null,
+    val videoPath: String? = null
 )

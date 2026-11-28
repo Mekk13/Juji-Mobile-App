@@ -1,10 +1,8 @@
 package com.example.juji.ui.form
 
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 

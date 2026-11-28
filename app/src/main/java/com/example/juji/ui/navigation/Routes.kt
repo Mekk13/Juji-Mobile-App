@@ -11,5 +11,7 @@ object AddMoveRoute
 @Serializable
 data class EditMoveRoute(val id: Int)
 
+@Serializable
+data class MoveDetailsRoute(val id: Int)
 
 

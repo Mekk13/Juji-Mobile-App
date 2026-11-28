@@ -1,12 +1,9 @@
 package com.example.juji.ui.list
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -15,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -33,39 +29,24 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Label
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.SearchBar
-import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.juji.model.Move
 import com.example.juji.ui.components.JujiButton
 import com.example.juji.ui.theme.DarkGreen
@@ -122,11 +103,12 @@ fun ConfirmDeleteDialog(
 }
 
 @Composable
-fun MoveCard(move: Move, onEditClick: () -> Unit, onDeleteClick: () -> Unit, modifier: Modifier = Modifier){
+fun MoveCard(move: Move, onEditClick: () -> Unit, onDeleteClick: () -> Unit,onCardClick: () -> Unit, modifier: Modifier = Modifier){
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White)
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        onClick = onCardClick
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -134,7 +116,7 @@ fun MoveCard(move: Move, onEditClick: () -> Unit, onDeleteClick: () -> Unit, mod
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(move.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(move.category, style = MaterialTheme.typography.bodySmall)
+                Text(move.category.label, style = MaterialTheme.typography.bodySmall)
             }
 
 
@@ -216,6 +198,7 @@ fun KindOfSearchBar( query: String, onSearchChange: (String) -> Unit, modifier :
 fun MoveListScreen(viewModel: MoveListViewModel = viewModel(),
                    onAddClick: () -> Unit,
                    onEditClick: (Int) -> Unit,
+                   onCardClick: (Int) -> Unit,
                    modifier: Modifier = Modifier){
 
     val moves by viewModel.moves.collectAsStateWithLifecycle()
@@ -258,7 +241,7 @@ fun MoveListScreen(viewModel: MoveListViewModel = viewModel(),
                 colors = CardDefaults.cardColors(
                     containerColor = PaleGreen
                 ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
             ) {
                 if (loadError != null){
                     Text(loadError!!, color = DarkRed)
@@ -272,7 +255,8 @@ fun MoveListScreen(viewModel: MoveListViewModel = viewModel(),
                             MoveCard(
                                 move = move,
                                 onEditClick = { onEditClick(move.id) },
-                                onDeleteClick = { selectedMove.value = move }
+                                onDeleteClick = { selectedMove.value = move },
+                                onCardClick = { onCardClick(move.id) }
                             )
                         }
 

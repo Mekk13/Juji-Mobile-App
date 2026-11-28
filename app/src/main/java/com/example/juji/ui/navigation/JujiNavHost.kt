@@ -7,6 +7,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.juji.ui.form.AddMoveScreen
 import com.example.juji.ui.form.EditMoveScreen
+import com.example.juji.ui.form.MoveDetailsScreen
 import com.example.juji.ui.list.MoveListScreen
 
 @Composable
@@ -23,7 +24,11 @@ fun JujiNavHost(modifier: Modifier = Modifier) {
                 onAddClick = {navController.navigate(AddMoveRoute)},
                 onEditClick = { id ->
                     navController.navigate(EditMoveRoute(id))
-                })
+                },
+                onCardClick = { id ->
+                    navController.navigate(MoveDetailsRoute(id))
+                }
+                )
         }
 
         composable<AddMoveRoute> {
@@ -32,6 +37,10 @@ fun JujiNavHost(modifier: Modifier = Modifier) {
 
         composable<EditMoveRoute>{
             EditMoveScreen(onSaved = {navController.popBackStack()}, onCancel = {navController.popBackStack()})
+        }
+
+        composable<MoveDetailsRoute>{
+            MoveDetailsScreen(onBack = {navController.popBackStack()})
         }
     }
 }

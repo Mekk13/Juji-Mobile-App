@@ -9,7 +9,7 @@ import com.example.juji.model.Move
 
 @Database(
     entities = [Move::class],
-    version = 1,
+    version = 3,
     exportSchema = false
 )
 @ColumnTypeConverters(Converters::class)

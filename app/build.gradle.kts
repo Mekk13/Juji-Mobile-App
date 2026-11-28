@@ -71,4 +71,6 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
 
+    implementation(libs.media3.exoplayer)
+    implementation(libs.androidx.media3.ui.compose)
 }

@@ -37,7 +37,8 @@ class EditMoveViewModel(savedStateHandle: SavedStateHandle): ViewModel(){
             attempted = move.attempted,
             timesPracticed = if (move.timesPracticed == 0 ) "" else move.timesPracticed.toString()  ,
             proficiency = move.proficiency?.toString() ?: "",
-            lastAttempt = move.lastAttempt
+            lastAttempt = move.lastAttempt,
+            videoPath = move.videoPath
         )
     }
 

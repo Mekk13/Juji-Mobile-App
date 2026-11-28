@@ -8,6 +8,8 @@ espressoCore = "3.7.0"
 lifecycleRuntimeKtx = "2.11.0"
 activityCompose = "1.13.0"
 composeBom = "2024.09.00"
+media3Exoplayer = "1.11.1"
+media3UiCompose = "1.11.1"
 navigationCompose = "2.10.2"
 kotlinxSerialization = "1.9.0"
 material3 = "1.4.0"
@@ -41,6 +43,10 @@ androidx-material-icons-core = { group = "androidx.compose.material", name = "ma
 
 androidx-room-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "room" }
+
+media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3Exoplayer" }
+androidx-media3-ui-compose = { module = "androidx.media3:media3-ui-compose", version.ref = "media3UiCompose" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

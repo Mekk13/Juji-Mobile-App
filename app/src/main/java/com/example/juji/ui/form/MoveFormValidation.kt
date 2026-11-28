@@ -7,7 +7,7 @@ import java.time.LocalDate
 fun validate(form: MoveFormState): MoveFormState{
 
     val nameError = if(form.name.isBlank()) "Name is required" else null
-    val categoryError = if (form.category.isBlank()) "Category is required" else null
+    val categoryError = if (form.category == null) "Category is required" else null
 
     val times = form.timesPracticed.toIntOrNull()
     val timesPracticedError =
@@ -32,14 +32,15 @@ fun validate(form: MoveFormState): MoveFormState{
 
 fun toMove(form: MoveFormState, id: Int = 0): Move {
     return Move(
-        id = 0,
+        id = id,
         name = form.name.trim(),
-        category = form.category.trim(),
+        category = form.category!!,
         startingPosition = form.startPos.trim().ifBlank { null },
         attempted = form.attempted,
         lastAttempt = if (form.attempted) form.lastAttempt else null,
         timesPracticed = if (form.attempted) form.timesPracticed.toIntOrNull() ?: 0 else 0,
-        proficiency = if (form.attempted) form.proficiency.toIntOrNull() else null
+        proficiency = if (form.attempted) form.proficiency.toIntOrNull() else null,
+        videoPath = form.videoPath
     )
 }
 

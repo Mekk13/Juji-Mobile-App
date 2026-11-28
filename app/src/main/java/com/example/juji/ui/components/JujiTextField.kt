@@ -1,8 +1,10 @@
 package com.example.juji.ui.components
 
+import android.graphics.drawable.Icon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -29,7 +31,8 @@ fun JujiTextField(
     error: String? = null,
     readOnly: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    height: Dp = 40.dp
+    height: Dp = 40.dp,
+    trailingIcon: @Composable () -> Unit,
 ){
     Column(modifier = modifier) {
         BasicTextField(
@@ -45,8 +48,12 @@ fun JujiTextField(
                 .background(Color.White, RoundedCornerShape(50))
                 .padding(horizontal = 16.dp),
             decorationBox = { innerTextField ->
-                Box(contentAlignment = Alignment.CenterStart) {
-                    innerTextField()
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(modifier = Modifier.weight(1f)) { innerTextField() }
+                    trailingIcon()
                 }
             },
             keyboardOptions = keyboardOptions
