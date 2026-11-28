@@ -1,10 +1,7 @@
 package com.example.juji.ui.form
 
-import android.util.Log
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,18 +11,30 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.juji.R
 import com.example.juji.ui.components.JujiButton
 import com.example.juji.ui.components.VideoPlayer
 import com.example.juji.ui.theme.DarkGreen
@@ -40,7 +49,7 @@ fun CompactRowEntry(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier,
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -55,10 +64,22 @@ fun MoveDetailsScreen(
     viewModel: MoveDetailsViewModel = viewModel())
 {
     val move = viewModel.move
+    var fullscreen by remember { mutableStateOf(false) }
+
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
+        JujiButton(
+            onClick = onBack,
+            modifier = Modifier.align(Alignment.TopStart).padding(16.dp).width(70.dp),
+            borderColor = DarkGreen,
+            containerColor = LimeGreen,
+            text = "Back",
+            contentColor = DarkGreen,
+            height = 42.dp,
+            fontSize = 18.sp
+        )
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -69,6 +90,7 @@ fun MoveDetailsScreen(
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
         ) {
+
             Column(
                 modifier = Modifier
                     .padding(16.dp),
@@ -76,12 +98,8 @@ fun MoveDetailsScreen(
             ) {
                 Text(
                     move!!.name, style = MaterialTheme.typography.headlineLarge,
-                    modifier = Modifier.align(Alignment.CenterHorizontally)
-                )
-
-                CompactRowEntry(
-                    text1 = "Name:",
-                    text2 = move.name
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                    textAlign = TextAlign.Center
                 )
 
                 CompactRowEntry(
@@ -91,7 +109,7 @@ fun MoveDetailsScreen(
 
                 if (move.startingPosition != null) {
                     CompactRowEntry(
-                        text1 = "starting position:",
+                        text1 = "Starting position:",
                         text2 = move.startingPosition
                     )
                 }
@@ -121,16 +139,41 @@ fun MoveDetailsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(16f / 9f)
-                        .background(Color.White, RoundedCornerShape(16.dp)),
-                    contentAlignment = Alignment.Center
+                        .background(Color.Black, RoundedCornerShape(16.dp))
+                        .border( 4.dp, color = Color.White, shape = RoundedCornerShape(16.dp)),
+                    contentAlignment = Alignment.Center,
                 ){
                     val path = viewModel.move.videoPath
                     if (path == null) {
                         Text("No video available", style = MaterialTheme.typography.labelLarge)
                     } else {
                         VideoPlayer(path, Modifier.fillMaxSize())
+                        IconButton(
+                            modifier = Modifier.align(Alignment.BottomEnd),
+                            onClick = {fullscreen = true}
+                        ){
+                            Icon(painterResource(R.drawable.outline_fullscreen_24), contentDescription = "Fullscreen", tint = Color.White)
+                        }
+                    }
+                    if (fullscreen && path !=null){
+                        Dialog(
+                            onDismissRequest = { fullscreen = false },
+                            properties = DialogProperties(usePlatformDefaultWidth = false)
+                        ) {
+                            Box(Modifier.fillMaxSize().background(Color.Black)) {
+                                VideoPlayer(path, Modifier.fillMaxSize())
+                                IconButton(
+                                    onClick = { fullscreen = false },
+                                    modifier = Modifier.align(Alignment.BottomEnd)
+                                ) {
+                                    Icon(painterResource(R.drawable.outline_fullscreen_24), contentDescription = "Exit fullscreen", tint = Color.White)
+                                }
+                            }
+                        }
                     }
                 }
+
+
 
             }
         }

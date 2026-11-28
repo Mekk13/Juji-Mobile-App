@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -23,6 +24,7 @@ fun JujiButton(
     contentColor: Color,
     borderColor: Color,
     height: Dp = 28.dp,
+    fontSize: TextUnit = TextUnit.Unspecified
 ) {
     OutlinedButton(
         onClick = {onClick()},
@@ -35,6 +37,6 @@ fun JujiButton(
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
         modifier = modifier.height(height)
     ){
-        Text(text, style = MaterialTheme.typography.labelLarge)
+        Text(text, style = MaterialTheme.typography.labelLarge, fontSize = fontSize)
     }
 }
