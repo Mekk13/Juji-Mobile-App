@@ -3,6 +3,7 @@ ktor:
     port: 8080
   application:
     modules:
+      - com.example.plugins.DatabaseKt.configureDatabase
       - com.example.plugins.SerializationKt.configureSerialization
       - com.example.plugins.WebsocketsKt.configureWebsockets
       - com.example.plugins.RoutingKt.configureRouting
