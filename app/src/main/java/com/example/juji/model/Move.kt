@@ -15,5 +15,6 @@ data class Move(
     val lastAttempt: LocalDate? = null,
     val timesPracticed: Int = 0,
     val proficiency: Int? = null,
-    val videoPath: String? = null
+    val videoPath: String? = null,
+    val pending: String? = null
 )

@@ -233,6 +233,7 @@ fun MoveListScreen(viewModel: MoveListViewModel = viewModel(),
             }
             Spacer(modifier = Modifier.height(16.dp))
             viewModel.deleteError?.let { Text(it, color = DarkRed) }
+            loadError?.let { Text(it, color = DarkRed) }
             Card(
                 modifier = Modifier
                     .weight(1f)
@@ -243,23 +244,17 @@ fun MoveListScreen(viewModel: MoveListViewModel = viewModel(),
                 ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
             ) {
-                if (loadError != null){
-                    Text(loadError!!, color = DarkRed)
-                }
-                else {
-                    LazyColumn(
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-                        items(moves, key = { it.id }) { move ->
-                            MoveCard(
-                                move = move,
-                                onEditClick = { onEditClick(move.id) },
-                                onDeleteClick = { selectedMove.value = move },
-                                onCardClick = { onCardClick(move.id) }
-                            )
-                        }
-
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.padding(16.dp)
+                ) {
+                    items(moves, key = { it.id }) { move ->
+                        MoveCard(
+                            move = move,
+                            onEditClick = { onEditClick(move.id) },
+                            onDeleteClick = { selectedMove.value = move },
+                            onCardClick = { onCardClick(move.id) }
+                        )
                     }
                 }
             }
